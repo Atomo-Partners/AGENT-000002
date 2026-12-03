@@ -1,0 +1,58 @@
+{
+  "version": "2026-11-27",
+  "nota": "Parámetros fijos de la etapa de tesis y palancas (rutas preparar_tesis y evaluar_tesis). Decisiones T1-T7 del 2026-11-25. Empalme 27-nov: rango de palancas por defecto [4, 6] (planificador v1.7), si el Logic App no lo manda.",
+  "max_intentos": 2,
+  "rango_de_palancas": [
+    4,
+    6
+  ],
+  "pesos_madurez": {
+    "nota": "Senda B ajustada (T3): qué parte del delta de cada palanca cuenta en cada caso, según su madurez.",
+    "bajo": {
+      "PROBADA": 1.0,
+      "RECUPERACION": 0.5,
+      "TRANSFORMACION": 0.0
+    },
+    "medio": {
+      "PROBADA": 1.0,
+      "RECUPERACION": 0.75,
+      "TRANSFORMACION": 0.5
+    },
+    "alto": {
+      "PROBADA": 1.0,
+      "RECUPERACION": 1.0,
+      "TRANSFORMACION": 1.0
+    }
+  },
+  "continuidad_amplitud": 0.02,
+  "umbral_especulativa": 0.5,
+  "umbral_mejor_anio_atipico": 0.2,
+  "umbral_intensidad_capital": 0.3,
+  "tolerancia_pesos_iniciativas": 0.01,
+  "tolerancia_tasa_senda": 0.005,
+  "familias": {
+    "utilizacion_precio": [
+      "utiliz",
+      "precio",
+      "tarifa"
+    ],
+    "disciplina_gasto": [
+      "gasto",
+      "costo"
+    ],
+    "mezcla_crecimiento": [
+      "mezcla",
+      "crecim"
+    ],
+    "transformacion_operaciones": [
+      "transform",
+      "operac",
+      "digital",
+      "datos"
+    ]
+  },
+  "familias_que_exigen_inversion": [
+    "utilizacion_precio",
+    "mezcla_crecimiento"
+  ]
+}

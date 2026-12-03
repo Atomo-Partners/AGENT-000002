@@ -1,0 +1,39 @@
+{
+  "version": "2026-11-27",
+  "nota": "Parámetros fijos de la valoración (ruta calcular_valoracion). La tasa impositiva estatutaria la mantiene Atomo por país: el agente no la decide. Revisar cada año y cuando cambie la ley.",
+  "max_intentos": 2,
+  "horizonte_defecto": 4,
+  "retorno_minimo_defecto": {
+    "valor": 0.15,
+    "moneda": "USD"
+  },
+  "tasa_impositiva_estatutaria": {
+    "estado_revision": "pendiente",
+    "paises": {
+      "Colombia": {
+        "valor": 0.35,
+        "fuente": "Estatuto Tributario, art. 240: tarifa general de renta para personas jurídicas",
+        "vigencia": "2023 en adelante"
+      }
+    }
+  },
+  "minimo_muestra": 3,
+  "tolerancia_moneda_tesis": 0.02,
+  "umbral_patrimonio_sobre_ev": 0.2,
+  "tratamiento_sendas": {
+    "valor": "nominal_moneda_valoracion",
+    "nota": "Las sendas de la tesis llegan en USD constantes del año base. Con 'nominal_moneda_valoracion' cada año k se multiplica por (1 + inflación de largo plazo del país)^k, para que sea comparable con el retorno mínimo llevado a moneda local. Con 'como_llegan' se aplican tal cual."
+  },
+  "sensibilidad_defecto": {
+    "paso_multiplo": 0.5,
+    "pasos_multiplo_por_lado": 2,
+    "paso_ancla_pct": 0.05,
+    "pasos_ancla_por_lado": 2
+  },
+  "formulas_respaldo": {
+    "nota": "Se usan solo si la fórmula del agente no se puede evaluar; el fallo queda como pendiente.",
+    "capex_sobre_ventas": "(0 - {purchase_of_ppe}) / {REV}",
+    "depreciacion_sobre_ventas": "({EBITDA} - {operating_profit}) / {REV}",
+    "capital_trabajo_sobre_ventas": "({current_trade_receivables} + {inventories?} - {current_trade_payables}) / {REV}"
+  }
+}

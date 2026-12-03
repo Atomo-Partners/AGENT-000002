@@ -1,0 +1,127 @@
+{
+  "nota": "Qué prompt lleva cada agente de Foundry y cómo lo llama el Logic App. 'respuestas' son los nombres con que el simulador guarda la respuesta de cada llamada. 'parte' dice qué trozo del .md se pega en el agente: todo, paso_a (título, bloque común y paso A) o paso_b (título, bloque común y paso B). 'llamada' es el cuerpo del POST sin el campo input. 'pruebas_claude' solo lo usa el backend de pruebas con la API de Claude.",
+  "verificado": "2026-12-02 contra logicapp/agt000002-fase2.workflow.json (endpoint, agentes y llamada) y DESPLIEGUE_2026-12-01.md (partes y formato). El modelo y las herramientas de cada agente viven en Foundry y no se leyeron de allá en esta fecha.",
+  "foundry": {
+    "endpoint": "https://foundry-atomo-andino-dev.services.ai.azure.com/api/projects/prj-sandbox-dev",
+    "api_version": "v1"
+  },
+  "agentes": [
+    {
+      "agente": "atomo-agt000002-investigacion",
+      "prompt": "1-investigador.md",
+      "parte": "todo",
+      "llamada": {
+        "background": true
+      },
+      "respuestas": [
+        "investigador"
+      ],
+      "pruebas_claude": {
+        "effort": "medium",
+        "busqueda_web": true
+      }
+    },
+    {
+      "agente": "atomo-agt000002-analisis-plan",
+      "prompt": "2-planificador.md",
+      "parte": "todo",
+      "llamada": {
+        "background": true,
+        "max_output_tokens": 45000
+      },
+      "respuestas": [
+        "planificador"
+      ],
+      "pruebas_claude": {
+        "effort": "high",
+        "busqueda_web": false
+      }
+    },
+    {
+      "agente": "atomo-agt000002-seleccion-kpis",
+      "prompt": "3-selector-kpis.md",
+      "parte": "todo",
+      "llamada": {
+        "background": true
+      },
+      "respuestas": [
+        "selector"
+      ],
+      "pruebas_claude": {
+        "effort": "medium",
+        "busqueda_web": true
+      }
+    },
+    {
+      "agente": "atomo-agt000002-tesis-palancas",
+      "prompt": "5-tesis-palancas.md",
+      "parte": "paso_a",
+      "llamada": {
+        "background": true,
+        "max_output_tokens": 45000
+      },
+      "respuestas": [
+        "tesis_1",
+        "tesis_2"
+      ],
+      "formato_respuesta": "text",
+      "pruebas_claude": {
+        "effort": "medium",
+        "busqueda_web": true
+      }
+    },
+    {
+      "agente": "atomo-agt000002-valoracion-seleccion",
+      "prompt": "6-valoracion.md",
+      "parte": "paso_a",
+      "llamada": {
+        "background": true,
+        "max_output_tokens": 45000
+      },
+      "respuestas": [
+        "valoracion_a",
+        "valoracion_a2"
+      ],
+      "formato_respuesta": "text",
+      "pruebas_claude": {
+        "effort": "medium",
+        "busqueda_web": true
+      }
+    },
+    {
+      "agente": "atomo-agt000002-valoracion-lectura",
+      "prompt": "6-valoracion.md",
+      "parte": "paso_b",
+      "llamada": {
+        "background": true,
+        "max_output_tokens": 45000
+      },
+      "respuestas": [
+        "valoracion_b"
+      ],
+      "formato_respuesta": "json_object",
+      "pruebas_claude": {
+        "effort": "low",
+        "busqueda_web": false
+      }
+    },
+    {
+      "agente": "atomo-agt000002-memo",
+      "prompt": "8-memo.md",
+      "parte": "todo",
+      "llamada": {
+        "background": true,
+        "max_output_tokens": 45000
+      },
+      "respuestas": [
+        "memo_1",
+        "memo_2",
+        "memo_3"
+      ],
+      "pruebas_claude": {
+        "effort": "low",
+        "busqueda_web": false
+      }
+    }
+  ]
+}

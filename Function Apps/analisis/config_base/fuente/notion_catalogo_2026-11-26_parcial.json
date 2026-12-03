@@ -1,0 +1,31 @@
+{
+  "fuente": "Notion · kn__indicadores_emis (collection://417eb369-a1c8-8100-8397-000b0ae6e3ab)",
+  "leido": "2026-11-26",
+  "parcial": true,
+  "filas": [
+    {
+      "indicador_id": "conf_inventario_vs_ventas",
+      "formula": "Crecimiento de inventarios menos crecimiento de ingresos, en puntos porcentuales; promedio simple de las diferencias de los ultimos 3 años. Ingresos: fila Tendencia de los ingresos netos (Ratios del EMIS, en COP). Inventarios: EMIS no trae su tendencia, asi que cada cierre se reconvierte a COP multiplicando por la tasa de conversion del Balance General de ese año antes de calcular el crecimiento."
+    },
+    {
+      "indicador_id": "cons_volatilidad_ingresos",
+      "formula": "Desviacion estandar muestral de los 4 crecimientos reales anuales (columnas t-3 a t). Crecimiento real de cada año = (1 + fila Tendencia de los ingresos netos de la pagina de Ratios del EMIS, que viene en COP) / (1 + IPC DANE a diciembre de ese año) - 1. Nunca calcular crecimientos con los montos en USD."
+    },
+    {
+      "indicador_id": "crecimiento_real",
+      "formula": "Compuesto real de 3 años: [(1+g1)(1+g2)(1+g3) / ((1+pi1)(1+pi2)(1+pi3))]^(1/3) - 1. g1, g2 y g3 son las columnas t-2, t-1 y t de la fila Tendencia de los ingresos netos (pagina de Ratios del EMIS, viene en COP); pi es el IPC DANE a diciembre de esos mismos años. Nunca calcular crecimientos con los montos en USD."
+    },
+    {
+      "indicador_id": "maq_volatilidad_ingresos",
+      "formula": "Desviacion estandar muestral de los 4 crecimientos reales anuales (columnas t-3 a t). Crecimiento real de cada año = (1 + fila Tendencia de los ingresos netos de la pagina de Ratios del EMIS, que viene en COP) / (1 + IPC DANE a diciembre de ese año) - 1. Nunca calcular crecimientos con los montos en USD."
+    },
+    {
+      "indicador_id": "petro_volatilidad_ingresos",
+      "formula": "Desviacion estandar muestral de los 4 crecimientos reales anuales (columnas t-3 a t). Crecimiento real de cada año = (1 + fila Tendencia de los ingresos netos de la pagina de Ratios del EMIS, que viene en COP) / (1 + IPC DANE a diciembre de ese año) - 1. Nunca calcular crecimientos con los montos en USD."
+    },
+    {
+      "indicador_id": "vet_volatilidad_ingresos",
+      "formula": "Desviacion estandar muestral de los 4 crecimientos reales anuales (columnas t-3 a t). Crecimiento real de cada año = (1 + fila Tendencia de los ingresos netos de la pagina de Ratios del EMIS, que viene en COP) / (1 + IPC DANE a diciembre de ese año) - 1. Nunca calcular crecimientos con los montos en USD."
+    }
+  ]
+}
